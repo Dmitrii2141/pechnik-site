@@ -21,7 +21,7 @@
       --header-h: 68px;
 
       --color-bg: #faf6f0;
-      --color-text: #6b411f;
+      --color-text: #3d2817;
       --color-muted: #7a6353;
       --color-surface: #fffdf9;
       --color-border: #e8dcc8;
@@ -553,6 +553,16 @@
       padding: clamp(20px, 4vw, 32px);
       box-shadow: var(--shadow);
     }
+
+    .form-success {
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
     .form-field { margin-bottom: 16px; }
     .form-field label {
       display: block;
@@ -641,7 +651,7 @@
           <rect width="64" height="64" rx="14" fill="var(--color-accent)"/>
           <path d="M32 12c6 8 14 12 14 22a14 14 0 0 1-28 0c0-6 4-9 6-14 2 4 4 5 6 4-2-4-1-8 2-12z" fill="#fff"/>
         </svg>
-        <span>Сергей Мастер-Печник</span>
+        <span>Печник-Мастер</span>
       </a>
 
       <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
@@ -657,9 +667,9 @@
       <div class="header-actions">
         <a class="header-call" href="tel:+79000000000">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>+7 (911) 699-08-26</span>
+          <span>+7 (900) 000-00-00</span>
         </a>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить цветовую тему"> Сменить тему</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить цветовую тему">Тема</button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
           <span class="nav-toggle-bar"></span>
           <span class="nav-toggle-bar"></span>
@@ -675,7 +685,7 @@
       <div class="container hero-grid">
         <div>
           <h1>Печи и камины <span class="accent">под ключ</span></h1>
-          <p>Кладу русские печи, банные печи и камины более 15 лет. Работаю по договору, даю гарантию на кладку и дымоход. Печь топит так, чтобы дом прогревался полностью, а дрова не тратились впустую.</p>
+          <p>Кладу русские печи, банные печи и камины более 15 лет. Работаю по договору, даю гарантию на кладку и дымоход. Топлю так, чтобы дом прогревался полностью, а дрова не тратились впустую.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Рассчитать стоимость</a>
             <a class="btn btn-secondary" href="#gallery">Смотреть работы</a>
@@ -887,8 +897,13 @@
       <div class="container">
         <h2 class="section-title">Связаться со мной</h2>
         <p class="section-lead">Оставьте заявку — перезвоню и отвечу на вопросы. Выезд на замер бесплатный.</p>
+        <div id="form-success" class="form-success" hidden>Спасибо! Заявка отправлена — перезвоню в ближайшее время.</div>
         <div class="contact-grid">
-          <form class="contact-form" action="#" method="post">
+          <form class="contact-form" action="https://formsubmit.co/gerasimov.dmitrii2019@yandex.ru" method="post">
+            <input type="hidden" name="_subject" value="Заявка с сайта: печи и камины">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://dmitrii2141.github.io/pechnik-site/?sent=1#contact">
             <div class="form-field">
               <label for="name">Ваше имя</label>
               <input id="name" name="name" type="text" autocomplete="name" required>
@@ -931,7 +946,7 @@
               </span>
               <div>
                 <div class="ci-label">Email</div>
-                <a class="ci-value" href="mailto:info@example.ru">info@example.ru</a>
+                <a class="ci-value" href="mailto:gerasimov.dmitrii2019@yandex.ru">gerasimov.dmitrii2019@yandex.ru</a>
               </div>
             </li>
             <li>
@@ -1023,6 +1038,12 @@
       /* ---- Год в подвале ---- */
       var year = document.getElementById('year');
       if (year) year.textContent = String(new Date().getFullYear());
+
+      /* ---- Сообщение об успешной отправке заявки ---- */
+      if (window.location.search.indexOf('sent=1') !== -1) {
+        var ok = document.getElementById('form-success');
+        if (ok) ok.hidden = false;
+      }
     })();
   </script>
 </body>
