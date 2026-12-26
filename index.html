@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Печник — кладка печей и каминов под ключ: русские печи, банные печи, камины, барбекю-зоны, ремонт и чистка дымоходов. Гарантия по договору.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1410" media="(prefers-color-scheme: dark)">
+  <title>Печник — печи и камины под ключ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c1440e'/%3E%3Cpath d='M32 12c6 8 14 12 14 22a14 14 0 0 1-28 0c0-6 4-9 6-14 2 4 4 5 6 4-2-4-1-8 2-12z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ===== Переменные и цветовые темы ===== */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --container: 1120px;
+      --gutter: clamp(16px, 4vw, 32px);
+      --radius: 14px;
+      --header-h: 68px;
+
+      --color-bg: #faf6f0;
+      --color-text: #3d2817;
+      --color-muted: #7a6353;
+      --color-surface: #fffdf9;
+      --color-border: #e8dcc8;
+      --color-accent: #c1440e;
+      --color-accent-hover: #a33708;
+      --color-accent-soft: #f7e3d3;
+      --color-accent-contrast: #ffffff;
+      --focus-ring: rgba(193, 68, 14, .3);
+      --header-bg: rgba(250, 246, 240, .88);
+      --shadow: 0 8px 24px rgba(120, 72, 40, .10);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --color-bg: #1a1410;
+        --color-text: #f0e6d8;
+        --color-muted: #b5a08c;
+        --color-surface: #241c15;
+        --color-border: #3a2e23;
+        --color-accent: #e07b3c;
+        --color-accent-hover: #f09055;
+        --color-accent-soft: #33251a;
+        --color-accent-contrast: #1a1410;
+        --focus-ring: rgba(224, 123, 60, .35);
+        --header-bg: rgba(26, 20, 16, .88);
+        --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --color-bg: #1a1410;
+      --color-text: #f0e6d8;
+      --color-muted: #b5a08c;
+      --color-surface: #241c15;
+      --color-border: #3a2e23;
+      --color-accent: #e07b3c;
+      --color-accent-hover: #f09055;
+      --color-accent-soft: #33251a;
+      --color-accent-contrast: #1a1410;
+      --focus-ring: rgba(224, 123, 60, .35);
+      --header-bg: rgba(26, 20, 16, .88);
+      --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    }
+
+    /* ===== Сброс и база ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 12px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img, picture, video, svg, canvas { display: block; max-width: 100%; height: auto; }
+    input, button, textarea, select { font: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    a { color: var(--color-accent); }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* ===== Доступность: ссылка «к содержимому» ===== */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--color-accent);
+      color: var(--color-accent-contrast);
+      border-radius: 0 0 8px 0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ===== Контейнер ===== */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* ===== Шапка ===== */
+    .site-header {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--color-bg);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+    @supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+      .site-header {
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: var(--header-h);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--color-text);
+      text-decoration: none;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+    }
+    .logo:hover { color: var(--color-accent); }
+    .logo-flame { width: 30px; height: 30px; flex: 0 0 auto; }
+
+    .site-nav { margin-left: auto; }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.5vw, 26px);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-list a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .nav-list a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .icon-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+    .header-call {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-call:hover { color: var(--color-accent-hover); }
+
+    @media (min-width: 900px) {
+      .header-call { display: inline-flex; }
+    }
+
+    /* Бургер (виден только на мобильных) */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 11px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      background: var(--color-surface);
+      cursor: pointer;
+    }
+    .nav-toggle-bar {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== Мобильная навигация ===== */
+    @media (max-width: 767px) {
+      .header-actions { margin-left: auto; }
+      .nav-toggle { display: inline-flex; }
+
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 8px var(--gutter) 16px;
+        background: var(--color-bg);
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow);
+      }
+      .site-nav.is-open { display: block; }
+
+      .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-list a {
+        display: block;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .nav-list li:last-child a { border-bottom: 0; }
+
+      /* Без JavaScript меню всегда видно и доступно */
+      html:not(.js) .header-inner { flex-wrap: wrap; }
+      html:not(.js) .site-nav {
+        display: block;
+        position: static;
+        flex-basis: 100%;
+        margin: 0;
+        padding: 0 0 8px;
+        border: 0;
+        box-shadow: none;
+      }
+      html:not(.js) .nav-toggle { display: none; }
+    }
+
+    /* ===== Секции ===== */
+    .section { padding-block: clamp(48px, 8vw, 96px); }
+    .section-alt { background: var(--color-surface); }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      margin-bottom: 12px;
+    }
+    .section-lead {
+      color: var(--color-muted);
+      max-width: 60ch;
+      margin-bottom: clamp(24px, 4vw, 40px);
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding-block: clamp(56px, 10vw, 112px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -40% -10%;
+      height: 60%;
+      background: radial-gradient(ellipse at center, var(--color-accent-soft), transparent 70%);
+      pointer-events: none;
+      opacity: .7;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(28px, 5vw, 56px);
+      align-items: center;
+      position: relative;
+    }
+    @media (min-width: 860px) {
+      .hero-grid { grid-template-columns: 1.1fr .9fr; }
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 .accent { color: var(--color-accent); }
+    .hero p {
+      color: var(--color-muted);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      max-width: 55ch;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-muted);
+      font-size: .95rem;
+    }
+
+    /* Бейджи преимуществ */
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+    }
+    .hero-badges li {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: .9rem;
+      font-weight: 500;
+    }
+
+    /* Иллюстрация печи */
+    .hero-art {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-art svg { width: min(100%, 380px); height: auto; }
+
+    /* ===== Кнопки ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .btn-primary { background: var(--color-accent); color: var(--color-accent-contrast); }
+    .btn-primary:hover { background: var(--color-accent-hover); }
+    .btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+    .btn-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+    /* ===== Карточки услуг ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: clamp(16px, 3vw, 24px);
+    }
+    @supports (width: min(260px, 100%)) {
+      .cards { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+    }
+    .card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+    .card-icon svg { width: 28px; height: 28px; }
+    .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+    .card p { margin: 0 0 14px; color: var(--color-muted); }
+    .card .price {
+      font-weight: 700;
+      color: var(--color-accent);
+      font-size: .98rem;
+    }
+
+    /* ===== Этапы ===== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: clamp(16px, 3vw, 24px);
+      counter-reset: step;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .steps li {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      position: relative;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: var(--color-accent-contrast);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .steps h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .steps p { margin: 0; color: var(--color-muted); font-size: .95rem; }
+
+    /* ===== Галерея ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: clamp(12px, 2.5vw, 20px);
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      aspect-ratio: 4 / 3;
+      background: var(--color-accent-soft);
+    }
+    @supports not (aspect-ratio: 4 / 3) {
+      .gallery-item { padding-top: 75%; }
+    }
+    .gallery-item svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .gallery-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 14px 10px;
+      background: linear-gradient(transparent, rgba(40, 22, 8, .75));
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    /* ===== Отзывы ===== */
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(16px, 3vw, 24px);
+    }
+    .review {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: var(--shadow);
+    }
+    .review-text { margin-bottom: 16px; }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    .review-name { font-weight: 600; font-size: .95rem; }
+    .review-meta { color: var(--color-muted); font-size: .85rem; }
+
+    /* ===== Форма ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(28px, 5vw, 48px);
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-form {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: var(--shadow);
+    }
+    .form-field { margin-bottom: 16px; }
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: 6px;
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 11px 14px;
+      color: var(--color-text);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    .form-field textarea { min-height: 120px; resize: vertical; }
+    .contact-form .btn { width: 100%; }
+
+    .contact-info { list-style: none; margin: 0; padding: 0; }
+    .contact-info li {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-border);
+      align-items: flex-start;
+    }
+    .contact-info li:last-child { border-bottom: 0; }
+    .contact-info .ci-icon {
+      width: 40px; height: 40px;
+      flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+    }
+    .contact-info .ci-icon svg { width: 20px; height: 20px; }
+    .contact-info .ci-label { font-size: .85rem; color: var(--color-muted); }
+    .contact-info .ci-value { font-weight: 600; color: var(--color-text); text-decoration: none; }
+    a.ci-value:hover { color: var(--color-accent); }
+
+    /* ===== Подвал ===== */
+    .site-footer {
+      padding-block: 32px;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-muted);
+      text-align: center;
+      font-size: .95rem;
+    }
+    .site-footer p { margin: 0; }
+
+    /* ===== Уменьшенная анимация ===== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* ===== Печать ===== */
+    @media print {
+      .site-header, .skip-link, .nav-toggle, .contact-form, .btn, .hero-art { display: none !important; }
+      body { color: #000; background: #fff; }
+      .card, .section-alt { box-shadow: none; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <svg class="logo-flame" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="var(--color-accent)"/>
+          <path d="M32 12c6 8 14 12 14 22a14 14 0 0 1-28 0c0-6 4-9 6-14 2 4 4 5 6 4-2-4-1-8 2-12z" fill="#fff"/>
+        </svg>
+        <span>Печник-Мастер</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#steps">Этапы</a></li>
+          <li><a href="#gallery">Работы</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-call" href="tel:+79000000000">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+7 (900) 000-00-00</span>
+        </a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить цветовую тему">Тема</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Печи и камины <span class="accent">под ключ</span></h1>
+          <p>Кладу русские печи, банные печи и камины более 15 лет. Работаю по договору, даю гарантию на кладку и дымоход. Топлю так, чтобы дом прогревался полностью, а дрова не тратились впустую.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Рассчитать стоимость</a>
+            <a class="btn btn-secondary" href="#gallery">Смотреть работы</a>
+          </div>
+          <p class="hero-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Выезд на замер — бесплатно
+          </p>
+          <ul class="hero-badges">
+            <li>Опыт 15+ лет</li>
+            <li>Договор и гарантия</li>
+            <li>Своя бригада</li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 400 400" role="img" focusable="false">
+            <defs>
+              <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f59e0b"/>
+                <stop offset="1" stop-color="#c1440e"/>
+              </linearGradient>
+            </defs>
+            <rect x="70" y="120" width="260" height="240" rx="10" fill="#b8743e" stroke="#8a5228" stroke-width="4"/>
+            <g stroke="#8a5228" stroke-width="3" opacity=".6">
+              <line x1="70" y1="170" x2="330" y2="170"/>
+              <line x1="70" y1="220" x2="330" y2="220"/>
+              <line x1="70" y1="270" x2="330" y2="270"/>
+              <line x1="70" y1="320" x2="330" y2="320"/>
+              <line x1="140" y1="120" x2="140" y2="360"/>
+              <line x1="210" y1="120" x2="210" y2="360"/>
+              <line x1="280" y1="120" x2="280" y2="360"/>
+            </g>
+            <rect x="150" y="200" width="100" height="110" rx="8" fill="#2a1a0e"/>
+            <path d="M200 230c8 10 18 15 18 28a18 18 0 0 1-36 0c0-8 5-12 8-18 3 5 5 6 8 5-3-5-2-10 2-15z" fill="url(#flame)"/>
+            <rect x="180" y="80" width="40" height="50" fill="#8a5228"/>
+            <path d="M200 40c10 14 24 20 24 38a24 24 0 0 1-48 0c0-10 7-15 10-24 4 7 7 8 10 7-4-7-2-14 4-21z" fill="url(#flame)" opacity=".9"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Услуги ===== -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Услуги</h2>
+        <p class="section-lead">Цены ориентировочные и зависят от материалов, сложности и объёма. Точную смету составлю после замера.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <h3>Русские печи</h3>
+            <p>Классические русские печи с лежанкой. Равномерный прогрев, экономичный расход дров.</p>
+            <span class="price">от 90 000 ₽</span>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M8 8h8l-1 4H9L8 8z"/><path d="M9 12v8"/><path d="M15 12v8"/><path d="M6 20h12"/></svg>
+            </div>
+            <h3>Банные печи</h3>
+            <p>Банные печи с закрытой и открытой каменкой. Быстрый выход на температуру, безопасная кладка.</p>
+            <span class="price">от 70 000 ₽</span>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </div>
+            <h3>Камины</h3>
+            <p>Камины и очаги для гостиной. Декоративные и функциональные, с дымоходом или без него.</p>
+            <span class="price">от 60 000 ₽</span>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V10l6-6 6 6v10"/><circle cx="12" cy="14" r="3"/></svg>
+            </div>
+            <h3>Барбекю-зоны</h3>
+            <p>Летние кухни и барбекю-зоны на участке. Печь, мангал, коптильня — под ваш проект.</p>
+            <span class="price">от 80 000 ₽</span>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Ремонт печей</h3>
+            <p>Ремонт и перекладка печей, устранение трещин, замена печного оборудования.</p>
+            <span class="price">от 15 000 ₽</span>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 9c2-2 5-2 7 0s5 2 7 0"/><path d="M5 15c2-2 5-2 7 0s5 2 7 0"/></svg>
+            </div>
+            <h3>Чистка дымоходов</h3>
+            <p>Механическая чистка дымоходов и печей от сажи. Профилактика возгорания.</p>
+            <span class="price">от 3 000 ₽</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Этапы ===== -->
+    <section id="steps" class="section">
+      <div class="container">
+        <h2 class="section-title">Как я работаю</h2>
+        <p class="section-lead">Прозрачный процесс — вы всегда знаете, что происходит и сколько это стоит.</p>
+        <ol class="steps">
+          <li>
+            <h3>Замер и консультация</h3>
+            <p>Приезжаю на объект, осматриваю место, обсуждаем пожелания. Бесплатно.</p>
+          </li>
+          <li>
+            <h3>Проект и смета</h3>
+            <p>Составляю схему печи и точный расчёт материалов и работы. Фиксируем цену.</p>
+          </li>
+          <li>
+            <h3>Кладка</h3>
+            <p>Вожу кладку по проекту, использую проверенные материалы. Соблюдаю нормы.</p>
+          </li>
+          <li>
+            <h3>Сушка и топка</h3>
+            <p>Правильно сушу печь и проверяю тягу. Показываю, как правильно растапливать.</p>
+          </li>
+          <li>
+            <h3>Сдача и гарантия</h3>
+            <p>Сдаю работу по договору. Даю гарантию на кладку и дымоход.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Галерея ===== -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Мои работы</h2>
+        <p class="section-lead">Некоторые печи и камины, которые я заложил. Фото реальных объектов.</p>
+        <div class="gallery">
+          <figure class="gallery-item">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Русская печь с лежанкой" focusable="false">
+              <rect width="400" height="300" fill="#e8d5c0"/>
+              <rect x="100" y="60" width="200" height="200" rx="8" fill="#b8743e" stroke="#8a5228" stroke-width="3"/>
+              <g stroke="#8a5228" stroke-width="2" opacity=".5"><line x1="100" y1="110" x2="300" y2="110"/><line x1="100" y1="160" x2="300" y2="160"/><line x1="100" y1="210" x2="300" y2="210"/></g>
+              <rect x="170" y="130" width="60" height="70" rx="6" fill="#2a1a0e"/>
+            </svg>
+            <figcaption class="gallery-caption">Русская печь, частный дом</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Банные печь с каменкой" focusable="false">
+              <rect width="400" height="300" fill="#d9c9b8"/>
+              <rect x="120" y="80" width="160" height="180" rx="8" fill="#9a8570" stroke="#6e5c48" stroke-width="3"/>
+              <rect x="150" y="60" width="100" height="30" rx="6" fill="#6e5c48"/>
+              <circle cx="200" cy="120" r="22" fill="#3a2e23"/>
+            </svg>
+            <figcaption class="gallery-caption">Банный комплекс, каменка</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Камин в гостиной" focusable="false">
+              <rect width="400" height="300" fill="#efe6da"/>
+              <rect x="90" y="70" width="220" height="190" rx="6" fill="#c9b8a3" stroke="#9a8570" stroke-width="3"/>
+              <rect x="140" y="120" width="120" height="110" rx="4" fill="#2a1a0e"/>
+              <path d="M200 150c6 8 14 12 14 22a14 14 0 0 1-28 0c0-6 4-9 6-14 2 4 3 4 5 4-2-4-1-7 3-12z" fill="#e07b3c"/>
+            </svg>
+            <figcaption class="gallery-caption">Камин, загородный дом</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Отзывы ===== -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <h2 class="section-title">Отзывы клиентов</h2>
+        <p class="section-lead">Что говорят те, кто уже обогрел свой дом моей печью.</p>
+        <div class="reviews">
+          <article class="review">
+            <p class="review-text">«Заложил русскую печь в дом — дом прогрелся за час, дрова горят весь день. Мастер аккуратный, всё объяснил, убрал за собой.»</p>
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">АК</div>
+              <div>
+                <div class="review-name">Андрей К.</div>
+                <div class="review-meta">Частный дом, Москва</div>
+              </div>
+            </div>
+          </article>
+          <article class="review">
+            <p class="review-text">«Делали банную печь с закрытой каменкой. Пар отличный, жар держит долго. Рекомендую.»</p>
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">ЕС</div>
+              <div>
+                <div class="review-name">Елена С.</div>
+                <div class="review-meta">Баня, Подмосковье</div>
+              </div>
+            </div>
+          </article>
+          <article class="review">
+            <p class="review-text">«Камин получился даже лучше, чем на картинках. Спасибо за работу и терпение!»</p>
+            <div class="review-author">
+              <div class="review-avatar" aria-hidden="true">ДМ</div>
+              <div>
+                <div class="review-name">Дмитрий М.</div>
+                <div class="review-meta">Коттедж, Тверь</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Связаться со мной</h2>
+        <p class="section-lead">Оставьте заявку — перезвоню и отвечу на вопросы. Выезд на замер бесплатный.</p>
+        <div class="contact-grid">
+          <form class="contact-form" action="#" method="post">
+            <div class="form-field">
+              <label for="name">Ваше имя</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="phone">Телефон</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="form-field">
+              <label for="service">Услуга</label>
+              <select id="service" name="service">
+                <option value="russkaya">Русская печь</option>
+                <option value="bannaya">Банная печь</option>
+                <option value="kamin">Камин</option>
+                <option value="barbekyu">Барбекю-зона</option>
+                <option value="remont">Ремонт печи</option>
+                <option value="chistka">Чистка дымохода</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="message">Сообщение</label>
+              <textarea id="message" name="message" placeholder="Опишите задачу: тип печи, размеры, пожелания"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+          </form>
+
+          <ul class="contact-info">
+            <li>
+              <span class="ci-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <div class="ci-label">Телефон</div>
+                <a class="ci-value" href="tel:+79000000000">+7 (900) 000-00-00</a>
+              </div>
+            </li>
+            <li>
+              <span class="ci-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <div>
+                <div class="ci-label">Email</div>
+                <a class="ci-value" href="mailto:info@example.ru">info@example.ru</a>
+              </div>
+            </li>
+            <li>
+              <span class="ci-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <div class="ci-label">Регион работы</div>
+                <span class="ci-value">Москва и область</span>
+              </div>
+            </li>
+            <li>
+              <span class="ci-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <div class="ci-label">График</div>
+                <span class="ci-value">Ежедневно, 8:00–20:00</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Печник-Мастер. Печи и камины под ключ.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---- Меню-бургер ---- */
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+
+      if (toggle && nav) {
+        var setOpen = function (open) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+          nav.classList.toggle('is-open', open);
+        };
+
+        toggle.addEventListener('click', function () {
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        nav.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('a')) setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+
+        var mq = window.matchMedia('(min-width: 768px)');
+        var onChange = function (e) { if (e.matches) setOpen(false); };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      }
+
+      /* ---- Переключатель темы ---- */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (err) {}
+
+      if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = root.getAttribute('data-theme');
+          if (!current) {
+            current = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          var next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (err) {}
+        });
+      }
+
+      /* ---- Год в подвале ---- */
+      var year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
